@@ -105,6 +105,36 @@ npm start
 npm run dev
 ```
 
+### Testing
+
+The project includes E2E tests using Vitest. Tests automatically start DynamoDB Local using Docker.
+
+**Prerequisites:**
+- Docker must be installed and running
+
+**Run tests:**
+```bash
+npm test
+```
+
+**Watch mode:**
+```bash
+npm run test:watch
+```
+
+**UI mode:**
+```bash
+npm run test:ui
+```
+
+The test setup will:
+1. Check if DynamoDB Local is running
+2. Start a Docker container with `amazon/dynamodb-local` if needed
+3. Create a test table
+4. Run E2E tests against a local server
+
+The DynamoDB Local container will remain running after tests complete for faster subsequent test runs.
+
 ## Example
 
 ```bash

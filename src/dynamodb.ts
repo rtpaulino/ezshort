@@ -17,7 +17,11 @@ export class DynamoDbService {
 
   constructor(config: Config) {
     this.config = config;
-    this.client = new DynamoDBClient({ region: config.awsRegion });
+    const clientConfig: any = { region: config.awsRegion };
+    if (config.dynamoDbEndpoint) {
+      clientConfig.endpoint = config.dynamoDbEndpoint;
+    }
+    this.client = new DynamoDBClient(clientConfig);
   }
 
   async saveUrl(record: UrlRecord): Promise<void> {

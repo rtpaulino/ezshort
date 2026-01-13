@@ -21,6 +21,10 @@ export class Config {
     return "ttl";
   }
 
+  get dynamoDbEndpoint(): string | undefined {
+    return process.env["DYNAMODB_ENDPOINT"];
+  }
+
   get defaultTtl(): Duration {
     return Duration.hours(1);
   }
